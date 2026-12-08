@@ -1,21 +1,226 @@
-:root{ --bg:#0f1f17; --bg2:#16301f; --card:#1b3a27; --ink:#f3efe3; --muted:#b9c7b8; --accent:#f2a93b; --accent2:#7fd18b; --radius:14px; } *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth} body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6} a{color:inherit} .topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:rgba(15,31,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)} .topbar a.back{text-decoration:none;font-weight:600;color:var(--accent2)} .topbar a.book{background:var(--accent);color:#1b1304;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;font-size:.92rem} .hero{position:relative;text-align:center;padding:72px 20px 56px;background: linear-gradient(180deg,rgba(15,31,23,.55),var(--bg)), url("images/giant-tree-trekking-group.jpg") center 35%/cover} .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:.5px;text-shadow:0 2px 18px rgba(0,0,0,.6)} .hero p{max-width:620px;margin:14px auto 0;color:var(--muted);font-size:1.05rem} .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:26px 16px 8px} .filters button{cursor:pointer;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;font-size:.95rem;transition:.2s} .filters button:hover{border-color:var(--accent2)} .filters button.active{background:var(--accent2);color:#0d2214;border-color:var(--accent2);font-weight:700} .gallery{max-width:1200px;margin:0 auto;padding:20px 16px 60px;column-count:3;column-gap:16px} @media(max-width:900px){.gallery{column-count:2}} @media(max-width:520px){.gallery{column-count:1}} .item{break-inside:avoid;margin-bottom:16px;position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);cursor:zoom-in;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s} .item:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.5)} .item.hide{display:none} .item img{display:block;width:100%;height:auto;transition:transform .5s} .item:hover img{transform:scale(1.04)} .item figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-size:.92rem;background:linear-gradient(transparent,rgba(0,0,0,.78));opacity:0;transform:translateY(8px);transition:.25s} .item:hover figcaption,.item:focus-visible figcaption{opacity:1;transform:none} @media(hover:none){.item figcaption{opacity:1;transform:none}} .item:focus-visible{outline:3px solid var(--accent)} .cta{text-align:center;padding:50px 20px 70px;background:var(--bg2)} .cta h2{font-family:Georgia,serif;font-size:1.8rem;margin-bottom:8px} .cta p{color:var(--muted);margin-bottom:22px} .cta a{display:inline-block;margin:6px;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700} .cta a.primary{background:var(--accent);color:#1b1304} .cta a.ghost{border:1px solid var(--accent2);color:var(--accent2)} footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem} /* lightbox */ .lb{position:fixed;inset:0;z-index:50;background:rgba(5,12,8,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px} .lb.open{display:flex} .lb img{max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.7)} .lb .cap{margin-top:14px;color:var(--muted);text-align:center;max-width:640px} .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:1.5rem;cursor:pointer} .lb button:hover{background:rgba(255,255,255,.25)} .lb .close{top:16px;right:16px} .lb .prev{left:12px;top:50%} .lb .next{right:12px;top:50%} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Gallery | Explore Sumatra Hidden</title>
+<meta name="description" content="Photos from our jungle treks in Gunung Leuser National Park: giant trees, rainforest picnics, candlelit dinners and village huts in the mist.">
+<meta property="og:title" content="Photo Gallery | Explore Sumatra Hidden">
+<meta property="og:description" content="Jungle treks, rainforest picnics and hidden places in North Sumatra.">
+<meta property="og:image" content="images/giant-tree-trekking-group.jpg">
+<style>
+:root{
+  --bg:#0f1f17; --bg2:#16301f; --card:#1b3a27; --ink:#f3efe3; --muted:#b9c7b8;
+  --accent:#f2a93b; --accent2:#7fd18b; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:rgba(15,31,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar a.back{text-decoration:none;font-weight:600;color:var(--accent2)}
+.topbar a.book{background:var(--accent);color:#1b1304;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;font-size:.92rem}
+.hero{position:relative;text-align:center;padding:72px 20px 56px;background:
+  linear-gradient(180deg,rgba(15,31,23,.55),var(--bg)),
+  url("images/giant-tree-trekking-group.jpg") center 35%/cover}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:.5px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero p{max-width:620px;margin:14px auto 0;color:var(--muted);font-size:1.05rem}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:26px 16px 8px}
+.filters button{cursor:pointer;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);padding:8px 18px;border-radius:999px;font-size:.95rem;transition:.2s}
+.filters button:hover{border-color:var(--accent2)}
+.filters button.active{background:var(--accent2);color:#0d2214;border-color:var(--accent2);font-weight:700}
+.gallery{max-width:1200px;margin:0 auto;padding:20px 16px 60px;column-count:3;column-gap:16px}
+@media(max-width:900px){.gallery{column-count:2}}
+@media(max-width:520px){.gallery{column-count:1}}
+.item{break-inside:avoid;margin-bottom:16px;position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);cursor:zoom-in;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
+.item:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.item.hide{display:none}
+.item img{display:block;width:100%;height:auto;transition:transform .5s}
+.item:hover img{transform:scale(1.04)}
+.item figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-size:.92rem;background:linear-gradient(transparent,rgba(0,0,0,.78));opacity:0;transform:translateY(8px);transition:.25s}
+.item:hover figcaption,.item:focus-visible figcaption{opacity:1;transform:none}
+@media(hover:none){.item figcaption{opacity:1;transform:none}}
+.item:focus-visible{outline:3px solid var(--accent)}
+.cta{text-align:center;padding:50px 20px 70px;background:var(--bg2)}
+.cta h2{font-family:Georgia,serif;font-size:1.8rem;margin-bottom:8px}
+.cta p{color:var(--muted);margin-bottom:22px}
+.cta a{display:inline-block;margin:6px;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:700}
+.cta a.primary{background:var(--accent);color:#1b1304}
+.cta a.ghost{border:1px solid var(--accent2);color:var(--accent2)}
+.empty{text-align:center;color:var(--muted);padding:30px 20px}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,12,8,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.7)}
+.lb .cap{margin-top:14px;color:var(--muted);text-align:center;max-width:640px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .close{top:16px;right:16px}
+.lb .prev{left:12px;top:50%}
+.lb .next{right:12px;top:50%}
+</style>
+</head>
+<body>
 
-← Back to home Book Now 
+<div class="topbar">
+  <a class="back" href="./">&larr; Back to home</a>
+  <a class="book" href="./#book">Book Now</a>
+</div>
 
-Photo Gallery
+<header class="hero">
+  <h1>Photo Gallery</h1>
+  <p>Giant rainforest trees, jungle picnics, candlelit dinners and hidden corners of Gunung Leuser, shared by travelers on our treks.</p>
+</header>
 
-Giant rainforest trees, jungle picnics, candlelit dinners and hidden corners of Gunung Leuser, shared by travelers on our treks.
+<nav class="filters" id="filters" aria-label="Filter photos"></nav>
 
-All Trekking Jungle food Places ￼ Posing like orangutans in front of a giant rainforest tree ￼ Village huts above the mist, seen from the air ￼ Fresh fruit platter with watermelon, pineapple, mango and passion fruit ￼ The Gunung Leuser National Park gate, where every trek begins ￼ Camp dinner served on banana leaves by candlelight ￼ Fruit break on the trail ￼ Sharing fresh fruit deep in the rainforest 
+<main class="gallery" id="gallery" aria-live="polite"></main>
+<p class="empty" id="empty" hidden>No photos yet. Upload photos to your GitHub repository and they will show up here.</p>
 
-Ready for your own jungle story?
+<section class="cta">
+  <h2>Ready for your own jungle story?</h2>
+  <p>Join a trek in Gunung Leuser National Park with local guides.</p>
+  <a class="primary" href="./#book">Book Now</a>
+  <a class="ghost" href="./">Back to home</a>
+</section>
 
-Join a trek in Gunung Leuser National Park with local guides.
+<footer>&copy; Explore Sumatra Hidden</footer>
 
-Book Now Back to home © Explore Sumatra Hidden 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" aria-label="Close">&times;</button>
+  <button class="prev" aria-label="Previous photo">&#8249;</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="next" aria-label="Next photo">&#8250;</button>
+</div>
 
-× ‹ ￼ 
+<script>
+(function(){
+  /* ---- Settings (normally nothing to change) ---- */
+  var host=location.hostname, parts=location.pathname.split('/').filter(Boolean);
+  var OWNER = host.endsWith('.github.io') ? host.split('.')[0] : 'exploresumatrahidden-svg';
+  var REPO  = host.endsWith('.github.io') && parts[0] && parts[0].indexOf('.')<0 ? parts[0] : 'Explore-Sumatra-hidden313';
+  var EXT=/\.(jpe?g|png|webp|gif|avif)$/i;
+  var MIN_BYTES=20000;                    // smaller files (icons, logos) are skipped
+  var SKIP=/(^|\/)(thumbs|node_modules|\.github|icons?|logos?|sprites?)\//i;
+  var SKIP_NAME=/(favicon|logo|icon|sprite|placeholder|avatar|og-image)/i;
 
-› 
+  /* Backup list, used only if GitHub cannot be reached (e.g. opened from a computer) */
+  var FALLBACK=['giant-tree-trekking-group.jpg','jungle-huts-aerial-view.jpg','fruit-platter-fern-topview.jpg','gunung-leuser-welcome-gate.jpg','jungle-dinner-candlelight.jpg','trekking-couple-fruit-break.jpg','jungle-fruit-break-1.jpg']
+    .map(function(n){return {path:'images/'+n,name:n,sha:n}});
 
-(function(){ var items=[].slice.call(document.querySelectorAll('.item')); var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'); var visible=items, idx=0; document.querySelectorAll('.filters button').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('active')}); b.classList.add('active'); var f=b.dataset.filter; items.forEach(function(it){ var show=f==='all'||it.dataset.cat.split(' ').indexOf(f)>-1; it.classList.toggle('hide',!show); }); visible=items.filter(function(it){return !it.classList.contains('hide')}); }); }); function show(i){ idx=(i+visible.length)%visible.length; var it=visible[idx],im=it.querySelector('img'); img.src=im.dataset.full; img.alt=im.alt; cap.textContent=it.querySelector('figcaption').textContent; } function open(it){idx=visible.indexOf(it);show(idx);lb.classList.add('open');document.body.style.overflow='hidden'} function close(){lb.classList.remove('open');document.body.style.overflow=''} items.forEach(function(it){ it.addEventListener('click',function(){open(it)}); it.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(it)}}); }); lb.querySelector('.close').onclick=close; lb.querySelector('.prev').onclick=function(e){e.stopPropagation();show(idx-1)}; lb.querySelector('.next').onclick=function(e){e.stopPropagation();show(idx+1)}; lb.addEventListener('click',function(e){if(e.target===lb)close()}); document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open'))return; if(e.key==='Escape')close(); if(e.key==='ArrowLeft')show(idx-1); if(e.key==='ArrowRight')show(idx+1); }); var sx=null; lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true}); lb.addEventListener('touchend',function(e){ if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50)show(idx+(dx<0?1:-1)); sx=null; }); })(); 
+  var grid=document.getElementById('gallery'), bar=document.getElementById('filters'), emptyMsg=document.getElementById('empty');
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
+  var items=[],visible=[],idx=0,meta={};
+
+  function nice(file){
+    var s=file.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\s+\d+$/,'').trim();
+    return s.charAt(0).toUpperCase()+s.slice(1);
+  }
+  function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e}
+  function enc(p){return p.split('/').map(encodeURIComponent).join('/')}
+  function getJSON(url){return fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+
+  /* Scan the whole repository once: every photo, in any folder, shows up here */
+  function listFiles(){
+    var key='gal2:'+OWNER+'/'+REPO, cached=null;
+    try{cached=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+    if(cached&&Date.now()-cached.t<120000)return Promise.resolve(cached.files);
+    return getJSON('https://api.github.com/repos/'+OWNER+'/'+REPO+'/git/trees/HEAD?recursive=1')
+      .then(function(t){
+        var seen={},files=[];
+        (t.tree||[]).forEach(function(x){
+          if(x.type!=='blob'||!EXT.test(x.path)||SKIP.test(x.path))return;
+          var name=x.path.split('/').pop();
+          if(SKIP_NAME.test(name)||(x.size&&x.size<MIN_BYTES))return;
+          if(seen[x.sha])return;                 // same photo stored twice: show once
+          seen[x.sha]=1;files.push({path:x.path,name:name,sha:x.sha});
+        });
+        try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),files:files}))}catch(e){}
+        return files;
+      })
+      .catch(function(){return cached?cached.files:FALLBACK});
+  }
+
+  function build(files){
+    function m(f){return meta[f.path]||meta[f.name]||{}}
+    files=files.filter(function(f){return !m(f).hide});
+    /* Order: photos named in captions.json first (in that order), then the rest A-Z */
+    var keys=Object.keys(meta),rank=function(f){var i=keys.indexOf(f.path);return i>-1?i:keys.indexOf(f.name)};
+    var first=files.filter(function(f){return rank(f)>-1}).sort(function(a,b){return rank(a)-rank(b)});
+    var rest=files.filter(function(f){return rank(f)<0}).sort(function(a,b){return a.path<b.path?-1:1});
+    var all=first.concat(rest);
+
+    grid.textContent='';items=[];
+    var cats={};
+    all.forEach(function(f){
+      var mm=m(f), folder=f.path.indexOf('/')>-1?f.path.split('/')[0]:'';
+      var defCat=(folder&&folder.toLowerCase()!=='images')?folder:'more';
+      var caption=mm.caption||nice(f.name);
+      var catList=(mm.cat||defCat).toLowerCase().split(/[\s,]+/).filter(Boolean);
+      catList.forEach(function(c){cats[c]=1});
+      var fig=el('figure',{'class':'item','data-cat':catList.join(' '),tabindex:'0'});
+      var im=el('img',{alt:mm.alt||caption,loading:'lazy',decoding:'async'});
+      var full=enc(f.path);
+      im.dataset.full=full;
+      if(/^images\/[^\/]+$/i.test(f.path)){
+        im.onerror=function(){ im.onerror=null;im.src=full };
+        im.src='images/thumbs/'+enc(f.name);
+      }else im.src=full;
+      fig.appendChild(im);fig.appendChild(el('figcaption',{},caption));
+      fig.addEventListener('click',function(){open(fig)});
+      fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(fig)}});
+      grid.appendChild(fig);items.push(fig);
+    });
+    visible=items.slice();
+    emptyMsg.hidden=items.length>0;
+
+    bar.textContent='';
+    var names={trek:'Trekking',food:'Jungle food',places:'Places',more:'More'};
+    var ck=Object.keys(cats);
+    if(ck.length>1){
+      var mk=function(label,f,on){var b=el('button',{type:'button','data-filter':f},label);if(on)b.className='active';b.onclick=function(){setFilter(f)};bar.appendChild(b)};
+      mk('All','all',true);
+      ck.sort().forEach(function(k){mk(names[k]||k.charAt(0).toUpperCase()+k.slice(1),k,false)});
+    }
+  }
+  function setFilter(f){
+    [].forEach.call(bar.children,function(b){b.classList.toggle('active',b.dataset.filter===f)});
+    items.forEach(function(it){it.classList.toggle('hide',!(f==='all'||it.dataset.cat.split(' ').indexOf(f)>-1))});
+    visible=items.filter(function(it){return !it.classList.contains('hide')});
+  }
+
+  /* lightbox */
+  function show(i){
+    idx=(i+visible.length)%visible.length;
+    var it=visible[idx],im=it.querySelector('img');
+    img.src=im.dataset.full;img.alt=im.alt;cap.textContent=it.querySelector('figcaption').textContent;
+  }
+  function open(it){idx=visible.indexOf(it);show(idx);lb.classList.add('open');document.body.style.overflow='hidden'}
+  function close(){lb.classList.remove('open');document.body.style.overflow=''}
+  lb.querySelector('.close').onclick=close;
+  lb.querySelector('.prev').onclick=function(e){e.stopPropagation();show(idx-1)};
+  lb.querySelector('.next').onclick=function(e){e.stopPropagation();show(idx+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowLeft')show(idx-1);
+    if(e.key==='ArrowRight')show(idx+1);
+  });
+  var sx=null;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));sx=null;
+  });
+
+  Promise.all([
+    getJSON('captions.json').catch(function(){return {}}),
+    listFiles()
+  ]).then(function(r){meta=r[0]||{};build(r[1])});
+})();
+</script>
+</body>
+</html>
