@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo Gallery | Explore Sumatra Hidden</title>
+<title>Photo Gallery | Experience Wild Sumatra</title>
 <meta name="description" content="Photos from our jungle treks in Gunung Leuser National Park: giant trees, rainforest picnics, candlelit dinners and village huts in the mist.">
-<meta property="og:title" content="Photo Gallery | Explore Sumatra Hidden">
+<meta property="og:title" content="Photo Gallery | Experience Wild Sumatra">
 <meta property="og:description" content="Jungle treks, rainforest picnics and hidden places in North Sumatra.">
-<meta property="og:image" content="images/giant-tree-trekking-group.jpg">
+<meta property="og:image" content="images/giant-tree-trekking-group.webp">
+<link rel="icon" type="image/png" href="images/logo-favicon.png">
 <style>
 :root{
   --bg:#0f1f17; --bg2:#16301f; --card:#1b3a27; --ink:#f3efe3; --muted:#b9c7b8;
@@ -22,7 +23,7 @@ a{color:inherit}
 .topbar a.book{background:var(--accent);color:#1b1304;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;font-size:.92rem}
 .hero{position:relative;text-align:center;padding:72px 20px 56px;background:
   linear-gradient(180deg,rgba(15,31,23,.55),var(--bg)),
-  url("images/giant-tree-trekking-group.jpg") center 35%/cover}
+  url("images/giant-tree-trekking-group.webp") center 35%/cover}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:.5px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .hero p{max-width:620px;margin:14px auto 0;color:var(--muted);font-size:1.05rem}
 .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:26px 16px 8px}
@@ -59,16 +60,23 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem}
 .lb .close{top:16px;right:16px}
 .lb .prev{left:12px;top:50%}
 .lb .next{right:12px;top:50%}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--ink)}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fbfaf3;border:2px solid var(--accent2);object-fit:cover}
+.brand span{font-size:.95rem;line-height:1.1}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.profile{width:150px;height:150px;border-radius:50%;background:#fbfaf3;border:4px solid var(--accent2);box-shadow:0 8px 30px rgba(0,0,0,.5);object-fit:cover;margin:0 auto 16px;display:block}
+@media(max-width:420px){.brand small{display:none}}
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <a class="back" href="./">&larr; Back to home</a>
+  <a class="brand" href="./"><img src="images/logo-bar.webp" alt="Experience Wild Sumatra logo" width="44" height="44"><span>Experience Wild Sumatra<small>Gunung Leuser trekking</small></span></a>
   <a class="book" href="./#book">Book Now</a>
 </div>
 
 <header class="hero">
+  <img class="profile" src="images/logo-hero.webp" alt="Experience Wild Sumatra logo" width="150" height="150">
   <h1>Photo Gallery</h1>
   <p>Giant rainforest trees, jungle picnics, candlelit dinners and hidden corners of Gunung Leuser, shared by travelers on our treks.</p>
 </header>
@@ -85,7 +93,7 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem}
   <a class="ghost" href="./">Back to home</a>
 </section>
 
-<footer>&copy; Explore Sumatra Hidden</footer>
+<footer>&copy; Experience Wild Sumatra</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="close" aria-label="Close">&times;</button>
@@ -107,7 +115,7 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem}
   var SKIP_NAME=/(favicon|logo|icon|sprite|placeholder|avatar|og-image)/i;
 
   /* Backup list, used only if GitHub cannot be reached (e.g. opened from a computer) */
-  var FALLBACK=['giant-tree-trekking-group.jpg','jungle-huts-aerial-view.jpg','fruit-platter-fern-topview.jpg','gunung-leuser-welcome-gate.jpg','jungle-dinner-candlelight.jpg','trekking-couple-fruit-break.jpg','jungle-fruit-break-1.jpg']
+  var FALLBACK=["giant-tree-trekking-group.webp", "jungle-huts-aerial-view.webp", "fruit-platter-fern-topview.webp", "gunung-leuser-welcome-gate.webp", "jungle-dinner-candlelight.webp", "trekking-couple-fruit-break.webp", "jungle-fruit-break-1.webp", "family-fruit-break-with-ranger.webp", "shelter-rest-stop-fruit.webp", "watermelon-trail-fun.webp", "kids-fruit-break.webp"]
     .map(function(n){return {path:'images/'+n,name:n,sha:n}});
 
   var grid=document.getElementById('gallery'), bar=document.getElementById('filters'), emptyMsg=document.getElementById('empty');
